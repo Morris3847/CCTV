@@ -46,6 +46,8 @@ nano .env
 docker compose up -d
 ```
 
+Esto levanta Frigate y también Caddy, que publica el portal en el dominio.
+
 5. La primera vez, la contraseña del usuario admin aparece en los registros:
 
 ```
@@ -53,3 +55,5 @@ docker compose logs frigate
 ```
 
 6. Entrar a https://localhost:8971 desde el servidor.
+
+La configuración de la VPN y de cada sitio está en la carpeta Docs.

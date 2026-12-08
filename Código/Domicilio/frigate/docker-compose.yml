@@ -17,3 +17,18 @@ services:
       - "8971:8971"
       - "8554:8554"
     env_file: .env
+
+  caddy:
+    container_name: caddy
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - frigate
+
+volumes:
+  caddy_data:

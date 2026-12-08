@@ -1,0 +1,7 @@
+mastertekcctv.duckdns.org {
+    reverse_proxy https://frigate:8971 {
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+}

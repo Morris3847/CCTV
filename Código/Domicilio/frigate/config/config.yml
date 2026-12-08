@@ -5,6 +5,32 @@ detectors:
   cpu1:
     type: cpu
 
+auth:
+  cookie_secure: true
+  failed_login_rate_limit: "1/second;5/minute;20/hour"
+  trusted_proxies:
+    - 172.18.0.0/16
+
+record:
+  enabled: true
+  continuous:
+    days: 0
+  motion:
+    days: 0
+  alerts:
+    retain:
+      days: 15
+      mode: motion
+  detections:
+    retain:
+      days: 15
+      mode: motion
+
+objects:
+  track:
+    - person
+    - car
+
 go2rtc:
   streams:
     purificadora_1:
@@ -16,21 +42,21 @@ go2rtc:
     purificadora_2_sub:
       - rtsp://{FRIGATE_CAM2_USER}:{FRIGATE_CAM2_PASSWORD}@192.168.20.67:554/V_ENC_001
     oficina_1:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/101
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/101
     oficina_1_sub:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/102
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/102
     oficina_2:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/201
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/201
     oficina_2_sub:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/202
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/202
     oficina_3:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/301
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/301
     oficina_3_sub:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/302
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/302
     oficina_4:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/401
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/401
     oficina_4_sub:
-      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.1.65:554/Streaming/Channels/402
+      - rtsp://{FRIGATE_DVR_USER}:{FRIGATE_DVR_PASSWORD}@192.168.10.65:554/Streaming/Channels/402
 
 cameras:
   purificadora_1:
@@ -45,15 +71,12 @@ cameras:
           roles:
             - detect
     detect:
-      enabled: false
+      enabled: true
       width: 640
       height: 360
+      fps: 5
     record:
       enabled: true
-      continuous:
-        days: 1
-      motion:
-        days: 0
   purificadora_2:
     ffmpeg:
       inputs:
@@ -66,15 +89,12 @@ cameras:
           roles:
             - detect
     detect:
-      enabled: false
+      enabled: true
       width: 640
       height: 360
+      fps: 5
     record:
       enabled: true
-      continuous:
-        days: 1
-      motion:
-        days: 0
   oficina_1:
     ffmpeg:
       inputs:
@@ -87,15 +107,12 @@ cameras:
           roles:
             - detect
     detect:
-      enabled: false
+      enabled: true
       width: 960
       height: 576
+      fps: 5
     record:
       enabled: true
-      continuous:
-        days: 1
-      motion:
-        days: 0
   oficina_2:
     ffmpeg:
       inputs:
@@ -108,15 +125,12 @@ cameras:
           roles:
             - detect
     detect:
-      enabled: false
+      enabled: true
       width: 960
       height: 576
+      fps: 5
     record:
       enabled: true
-      continuous:
-        days: 1
-      motion:
-        days: 0
   oficina_3:
     ffmpeg:
       inputs:
@@ -129,15 +143,12 @@ cameras:
           roles:
             - detect
     detect:
-      enabled: false
+      enabled: true
       width: 960
       height: 576
+      fps: 5
     record:
       enabled: true
-      continuous:
-        days: 1
-      motion:
-        days: 0
   oficina_4:
     ffmpeg:
       inputs:
@@ -150,13 +161,10 @@ cameras:
           roles:
             - detect
     detect:
-      enabled: false
+      enabled: true
       width: 960
       height: 576
+      fps: 5
     record:
       enabled: true
-      continuous:
-        days: 1
-      motion:
-        days: 0
 version: 0.18-0
